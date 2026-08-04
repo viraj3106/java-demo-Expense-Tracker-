@@ -40,11 +40,14 @@ public class main {
                     tr.printSummaryStatistics();
                     break;
                 case 7:
+                    searchExpenses(sc, tr);
+                    break;
+                case 8:
                     System.out.println("Goodbye!");
                     sc.close();
                     return;
                 default:
-                    System.out.println("Invalid choice. Use 1-7.\n");
+                    System.out.println("Invalid choice. Use 1-8.\n");
             }
         }
     }
@@ -59,9 +62,11 @@ public class main {
         System.out.println("| 4. Total           |");
         System.out.println("| 5. Delete          |");
         System.out.println("| 6. Summary Stats   |");
-        System.out.println("| 7. Exit            |");
+        System.out.println("| 7. Search Keyword  |");
+        System.out.println("| 8. Exit            |");
         System.out.println("+--------------------+");
     }
+
 
 
     private static void addExpense(Scanner sc, track tr) {
@@ -125,5 +130,16 @@ public class main {
         }
         tr.deleteExpense(idx);
     }
+
+    private static void searchExpenses(Scanner sc, track tr) {
+        System.out.print("Enter keyword to search: ");
+        String keyword = sc.nextLine().trim();
+        if (keyword.isEmpty()) {
+            System.out.println("Keyword required.");
+            return;
+        }
+        tr.searchExpensesByDescription(keyword);
+    }
 }
+
 

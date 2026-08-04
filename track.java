@@ -82,6 +82,22 @@ public class track {
             System.out.println("Highest Expense: " + maxExpense.getDesc() + " ($" + maxExpense.getAmt() + ")");
         }
     }
+
+    public void searchExpensesByDescription(String keyword) {
+        boolean found = false;
+        System.out.println("Expenses matching: \"" + keyword + "\"");
+        for (int i = 0; i < expenses.size(); i++) {
+            expense e = expenses.get(i);
+            if (e.getDesc().toLowerCase().contains(keyword.toLowerCase())) {
+                System.out.println((i + 1) + ". " + e.toString());
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("No expenses matching \"" + keyword + "\" found.");
+        }
+    }
 }
+
 
 
