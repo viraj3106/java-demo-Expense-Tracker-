@@ -94,6 +94,13 @@ public class main {
         String date = sc.nextLine().trim();
         if (date.isEmpty()) {
             date = java.time.LocalDate.now().toString();
+        } else {
+            try {
+                java.time.LocalDate.parse(date);
+            } catch (java.time.format.DateTimeParseException ex) {
+                System.out.println("Invalid date format. Use YYYY-MM-DD.");
+                return;
+            }
         }
 
         System.out.print("Category: ");
