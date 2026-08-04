@@ -43,11 +43,14 @@ public class main {
                     searchExpenses(sc, tr);
                     break;
                 case 8:
+                    exportExpenses(sc, tr);
+                    break;
+                case 9:
                     System.out.println("Goodbye!");
                     sc.close();
                     return;
                 default:
-                    System.out.println("Invalid choice. Use 1-8.\n");
+                    System.out.println("Invalid choice. Use 1-9.\n");
             }
         }
     }
@@ -63,9 +66,11 @@ public class main {
         System.out.println("| 5. Delete          |");
         System.out.println("| 6. Summary Stats   |");
         System.out.println("| 7. Search Keyword  |");
-        System.out.println("| 8. Exit            |");
+        System.out.println("| 8. Export to File  |");
+        System.out.println("| 9. Exit            |");
         System.out.println("+--------------------+");
     }
+
 
 
 
@@ -147,6 +152,17 @@ public class main {
         }
         tr.searchExpensesByDescription(keyword);
     }
+
+    private static void exportExpenses(Scanner sc, track tr) {
+        System.out.print("Enter filename to export to (e.g. expenses.txt): ");
+        String filename = sc.nextLine().trim();
+        if (filename.isEmpty()) {
+            System.out.println("Filename required.");
+            return;
+        }
+        tr.exportToFile(filename);
+    }
 }
+
 
 

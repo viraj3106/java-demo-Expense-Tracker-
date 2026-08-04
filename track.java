@@ -97,7 +97,25 @@ public class track {
             System.out.println("No expenses matching \"" + keyword + "\" found.");
         }
     }
+
+    public void exportToFile(String filename) {
+        if (expenses.isEmpty()) {
+            System.out.println("No expenses to export.");
+            return;
+        }
+        try (java.io.PrintWriter writer = new java.io.PrintWriter(new java.io.FileWriter(filename))) {
+            writer.println("--- Expense Tracker Export ---");
+            for (int i = 0; i < expenses.size(); i++) {
+                writer.println((i + 1) + ". " + expenses.get(i).toString());
+            }
+            writer.println("Total Amount: $" + calculateTotal());
+            System.out.println("Expenses exported successfully to " + filename);
+        } catch (java.io.IOException e) {
+            System.out.println("Error exporting expenses: " + e.getMessage());
+        }
+    }
 }
+
 
 
 
