@@ -58,5 +58,30 @@ public class track {
     public int getExpenseCount() {
         return expenses.size();
     }
+
+    public void printSummaryStatistics() {
+        if (expenses.isEmpty()) {
+            System.out.println("No expenses recorded yet to show summary statistics.");
+            return;
+        }
+        double total = 0;
+        double maxAmt = Double.NEGATIVE_INFINITY;
+        expense maxExpense = null;
+        for (expense e : expenses) {
+            total += e.getAmt();
+            if (e.getAmt() > maxAmt) {
+                maxAmt = e.getAmt();
+                maxExpense = e;
+            }
+        }
+        double avg = total / expenses.size();
+        System.out.println("--- Expense Summary Statistics ---");
+        System.out.println("Total Expenses: $" + total);
+        System.out.println("Average Expense: $" + String.format("%.2f", avg));
+        if (maxExpense != null) {
+            System.out.println("Highest Expense: " + maxExpense.getDesc() + " ($" + maxExpense.getAmt() + ")");
+        }
+    }
 }
+
 

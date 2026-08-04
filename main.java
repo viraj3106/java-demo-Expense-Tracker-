@@ -37,27 +37,32 @@ public class main {
                     deleteExpense(sc, tr);
                     break;
                 case 6:
+                    tr.printSummaryStatistics();
+                    break;
+                case 7:
                     System.out.println("Goodbye!");
                     sc.close();
                     return;
                 default:
-                    System.out.println("Invalid choice. Use 1-6.\n");
+                    System.out.println("Invalid choice. Use 1-7.\n");
             }
         }
     }
 
     private static void showMenu() {
-        System.out.println("\n+------------------+");
-        System.out.println("|      MENU       |");
-        System.out.println("+------------------+");
-        System.out.println("| 1. Add Expense  |");
-        System.out.println("| 2. View All     |");
-        System.out.println("| 3. By Category  |");
-        System.out.println("| 4. Total        |");
-        System.out.println("| 5. Delete       |");
-        System.out.println("| 6. Exit         |");
-        System.out.println("+------------------+");
+        System.out.println("\n+--------------------+");
+        System.out.println("|      MENU          |");
+        System.out.println("+--------------------+");
+        System.out.println("| 1. Add Expense     |");
+        System.out.println("| 2. View All        |");
+        System.out.println("| 3. By Category     |");
+        System.out.println("| 4. Total           |");
+        System.out.println("| 5. Delete          |");
+        System.out.println("| 6. Summary Stats   |");
+        System.out.println("| 7. Exit            |");
+        System.out.println("+--------------------+");
     }
+
 
     private static void addExpense(Scanner sc, track tr) {
         System.out.print("Description: ");
@@ -80,8 +85,11 @@ public class main {
             return;
         }
 
-        System.out.print("Date (YYYY-MM-DD): ");
+        System.out.print("Date (YYYY-MM-DD) [Leave empty for today]: ");
         String date = sc.nextLine().trim();
+        if (date.isEmpty()) {
+            date = java.time.LocalDate.now().toString();
+        }
 
         System.out.print("Category: ");
         String cat = sc.nextLine().trim();

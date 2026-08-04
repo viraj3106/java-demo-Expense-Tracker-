@@ -31,6 +31,3 @@ public class expense {
         return desc + " - " + cat + " - " + date + " - $" + amt;
     }
 }
-</｜｜DSML｜｜parameter>
-</invoke>
-</｜｜DSML｜｜tool_calls>
